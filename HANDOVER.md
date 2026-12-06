@@ -12,7 +12,7 @@
 - npm run dev 为开发模式，npm run build 与 npm run preview 验证生产离线。
 - npm run typecheck、npm run lint、npm test（19 项通过）。
 - npm run test:e2e（8 项通过），使用 Chromium。已有可执行文件可以设置 ZHIXING_CHROMIUM，测试端口可设置 ZHIXING_TEST_PORT。
-- 发布工作流手动触发，GitHub Actions 部署作业提供安装链接。
+- v0.1.1 的公开 GitHub Pages 部署已验证。[生产安装地址](https://gpetrichor.github.io/zhixing/) · [成功的部署工作流](https://github.com/GPetrichor/zhixing/actions/runs/47633177007)
 
 ## 接下来
 

@@ -35,3 +35,5 @@
 ## 0.1.1 Pages 兼容复测
 
 本地测试服务模拟 GitHub Pages 发布产物中的隐藏文件过滤。类型检查、代码检查、19 项单元与数据库测试、生产构建和 7 项功能端到端测试通过，覆盖首次缓存、离线刷新与版本升级。界面资源与 v0.1.0 使用同一套样式和图片。
+
+GitHub Pages 的构建与部署作业均成功。Chromium 390×844 通过公网 HTTPS 验证了 0.1.1、独立窗口清单、10 个缓存资源、离线刷新、离线新增任务及任务刷新后保留。实体 iPhone 验收待执行。[部署工作流](https://github.com/GPetrichor/zhixing/actions/runs/47633177007) · [生产安装地址](https://gpetrichor.github.io/zhixing/)

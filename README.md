@@ -2,6 +2,8 @@
 
 个人离线 PWA，管理日程、任务、目标、专注、计数、习惯、日记、身心、借款及会费。业务数据和凭证保存在设备上的 IndexedDB。安装后通过 Service Worker 离线运行。
 
+[打开知行日课 v0.1.1](https://gpetrichor.github.io/zhixing/)
+
 ## 本机运行
 
 请准备 Node.js 24 或更新版本。在项目目录运行：
