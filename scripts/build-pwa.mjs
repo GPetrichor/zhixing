@@ -7,7 +7,8 @@ const bundledLicense=await readFile(join(root,'.vite','license.md'),'utf8')
 await writeFile(join(root,'THIRD_PARTY_LICENSES.md'),bundledLicense)
 async function filesIn(dir){
   const children=await readdir(dir,{withFileTypes:true})
-  return (await Promise.all(children.map(x=>x.isDirectory()?filesIn(join(dir,x.name)):[join(dir,x.name)]))).flat()
+  const publicEntries=children.filter(entry=>!entry.name.startsWith('.'))
+  return (await Promise.all(publicEntries.map(x=>x.isDirectory()?filesIn(join(dir,x.name)):[join(dir,x.name)]))).flat()
 }
 const files=(await filesIn(root)).filter(p=>!p.endsWith('sw.js')&&!p.endsWith('404.html')).sort()
 const hash=createHash('sha256')

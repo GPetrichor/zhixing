@@ -11,7 +11,9 @@ createServer(async(req,res)=>{
   if(path==='/zhixing' || path==='/'){res.writeHead(302,{location:'/zhixing/'});res.end();return}
   if(!path.startsWith('/zhixing/')){res.writeHead(404);res.end();return}
   try {
-    const file=resolve(root,decodeURIComponent(path.slice('/zhixing/'.length))||'index.html')
+    const requested=decodeURIComponent(path.slice('/zhixing/'.length))||'index.html'
+    if(requested.split('/').some(segment=>segment.startsWith('.')))throw new Error('hidden asset not published')
+    const file=resolve(root,requested)
     if(!file.startsWith(root+sep))throw new Error('invalid path')
     let bytes=await readFile(file)
     if(path.endsWith('/sw.js')&&revision)bytes=Buffer.from(bytes.toString().replace(/zhixing-assets-[a-f0-9]{16}/,'zhixing-assets-test'+revision))

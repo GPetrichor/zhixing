@@ -1,10 +1,10 @@
 # 开发交接
 
-稳定版本标签 v0.1.0。使用 git log -1 v0.1.0 查看对应提交。产品与视觉基线提交流为 6171dcc，数据和业务规则基线为 f9c23e0。工作区状态用 git status --short --branch 核对。
+初始发布标签为 v0.1.0。使用 git tag --list 查看发布标签。产品与视觉基线提交为 6171dcc，数据和业务规则基线为 f9c23e0。工作区状态用 git status --short --branch 核对。
 
 ## 已有成果
 
-五个主入口及相关二级页面、离线业务、设计系统、数据库迁移、备份、账务和会费均已纳入源码。生产产物 dist/，压缩包 release/zhixing-v0.1.0.zip；两者可重新生成。截图为本机执行 Playwright 产生，保存在 screenshots/。
+五个主入口及相关二级页面、离线业务、设计系统、数据库迁移、备份、账务和会费均已纳入源码。生产产物位于 dist/，版本压缩包位于 release/。截图为本机执行 Playwright 产生，保存在 screenshots/。
 
 ## 命令与结果
 
@@ -12,7 +12,7 @@
 - npm run dev 为开发模式，npm run build 与 npm run preview 验证生产离线。
 - npm run typecheck、npm run lint、npm test（19 项通过）。
 - npm run test:e2e（8 项通过），使用 Chromium。已有可执行文件可以设置 ZHIXING_CHROMIUM，测试端口可设置 ZHIXING_TEST_PORT。
-- 发布工作流手动触发，尚未向任何远端推送项目。
+- 发布工作流手动触发，GitHub Actions 部署作业提供安装链接。
 
 ## 接下来
 
