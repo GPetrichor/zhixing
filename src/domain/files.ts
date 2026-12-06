@@ -38,4 +38,3 @@ export async function prepareImage(file:File) {
     bitmap.close()
   }
 }
-

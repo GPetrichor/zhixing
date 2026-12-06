@@ -40,4 +40,3 @@ export const weekday = (day: string) => ['日','一','二','三','四','五','�
 export const timeMinutes = (s: string) => s.split(':').map(Number).reduce((h, m) => h * 60 + m)
 export const isDay = (s: unknown): s is string => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && dateKey(localDate(s)) === s
 export const isMonth = (s: unknown): s is string => typeof s === 'string' && isDay(s + '-01')
-

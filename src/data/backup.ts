@@ -14,11 +14,12 @@ const maybeDay=z.union([z.literal(''),day])
 const month=t.refine(isMonth)
 const money=i.nullable()
 const time=t.regex(/^(?:[01]\d|2[0-3]):[0-5]\d$|^$/)
+const countPurpose=z.enum(['general','recitation']).optional()
 const base={id:key,createdAt:i,updatedAt:i}
 const rule=z.object({kind:z.enum(['daily','weekdays','weekly','monthly','interval']),start:day,end:day.optional().or(z.literal('')),days:z.array(i.max(6)).optional(),every:positive.optional()})
   .refine(r=>(!r.end || r.end>=r.start) && (r.kind!=='interval' || !!r.every))
 const task={name:t.min(1),categoryId:t,projectId:t,goalId:t,day,start:time,end:time,estimate:i.max(1440),priority:t,
-  kind:z.enum(['check','timer','count']),target:i,auto:b,optional:b,notes:t,subtasks:z.array(z.object({id:key,name:t,done:b}))}
+  kind:z.enum(['check','timer','count']),target:i,countPurpose,auto:b,optional:b,notes:t,subtasks:z.array(z.object({id:key,name:t,done:b}))}
 const session={startedAt:i,taskId:t,goalId:t,projectId:t,categoryId:t,mode:t,notes:t}
 const row=<T extends z.ZodRawShape>(fields:T)=>z.object({...base,...fields})
 const schemas={
@@ -31,8 +32,8 @@ const schemas={
   goalEntries:row({goalId:key,day,amount:n,notes:t}),
   sessions:row({...session,ms:n.positive(),day}),
   timer:row({...session,day:day.optional(),runningAt:i.nullable(),elapsed:n.nonnegative(),limit:n.nonnegative(),rest:n.nonnegative()}).refine(x=>x.id==='active'),
-  counters:row({name:t,step:positive,target:i,goalId:t}),drafts:row({counterId:t,taskId:t,goalId:t,total:i,changes:z.array(z.number().int()),start:i,day:day.optional()}),
-  counts:row({counterId:t,taskId:t,goalId:t,projectId:t,day,amount:positive,notes:t}),
+  counters:row({name:t,step:positive,target:i,goalId:t,purpose:countPurpose}),drafts:row({counterId:t,taskId:t,goalId:t,total:i,changes:z.array(z.number().int()),start:i,day:day.optional()}),
+  counts:row({counterId:t,taskId:t,goalId:t,projectId:t,day,amount:positive,notes:t,purpose:countPurpose}),
   habits:row({name:t,rule,unit:t,target:n.positive(),archived:b}),checkins:row({habitId:key,day,amount:n.positive()}),
   journals:row({day,done:t,gains:t,pending:t,feelings:t,tomorrow:t,text:t}),
   wellness:row({day,sleep:n.min(0).max(24),bedtime:time,wake:time,mood:i.max(5),energy:i.max(5),body:t,notes:t}),
@@ -138,4 +139,3 @@ export async function clearAll(database=db) {
     for(const name of stores) await database.data(name).clear()
   })
 }
-

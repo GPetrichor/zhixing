@@ -50,4 +50,3 @@ export const remove = (store: Store, id: string) => db.data(store).delete(id)
 export function patchSetting(values:Partial<Tables['settings']>) {
   return write('settings', values, 'preferences')
 }
-

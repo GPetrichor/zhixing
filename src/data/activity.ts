@@ -73,7 +73,7 @@ export async function saveCount(counterId:string,taskId:string,database=db) {
     const task=taskId ? await database.data('tasks').get(taskId) : undefined
     const counter=counterId ? await database.data('counters').get(counterId) : undefined
     await database.data('counts').add(stamp({counterId,taskId,goalId:draft.goalId || task?.goalId || counter?.goalId || '',projectId:task?.projectId ?? '',
-      day:task?.day ?? draft.day ?? dateKey(new Date(draft.start)), amount:draft.total,notes:''}))
+      day:task?.day ?? draft.day ?? dateKey(new Date(draft.start)), amount:draft.total,notes:'',purpose:task?.countPurpose||counter?.purpose||'general'}))
     if (task) await syncCountTask(task.id,database)
     await database.data('drafts').delete(key)
     return draft.total

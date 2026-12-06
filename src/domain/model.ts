@@ -1,6 +1,7 @@
 export type Base = { id: string; createdAt: number; updatedAt: number }
 export type Rule = { kind: 'daily'|'weekdays'|'weekly'|'monthly'|'interval'; start: string; end?: string; days?: number[]; every?: number }
-export type TaskFields = { name: string; categoryId: string; projectId: string; goalId: string; day: string; start: string; end: string; estimate: number; priority: string; kind: 'check'|'timer'|'count'; target: number; auto: boolean; optional: boolean; notes: string; subtasks: {id:string; name:string; done:boolean}[] }
+export type CountPurpose = 'general'|'recitation'
+export type TaskFields = { name: string; categoryId: string; projectId: string; goalId: string; day: string; start: string; end: string; estimate: number; priority: string; kind: 'check'|'timer'|'count'; target: number; countPurpose?:CountPurpose; auto: boolean; optional: boolean; notes: string; subtasks: {id:string; name:string; done:boolean}[] }
 export type Task = Base & TaskFields & { state: 'todo'|'doing'|'done'|'paused'|'skipped'|'cancelled'; order: number; seriesId?: string; originDay?: string; archived?: boolean; deleted?: boolean; autoCompleted?: boolean }
 export type Series = Base & { fields: TaskFields; rule: Rule; until?: string }
 export type Template = Base & { name:string; items:{fields:TaskFields; rule?:Rule}[] }
@@ -10,9 +11,9 @@ export type Goal = Base & {name:string; categoryId:string; start:string; end:str
 export type GoalEntry = Base & {goalId:string; day:string; amount:number; notes:string}
 export type Session = Base & {startedAt:number; ms:number; day:string; taskId:string; goalId:string; projectId:string; categoryId:string; mode:string; notes:string}
 export type Timer = Base & Omit<Session, keyof Base|'ms'|'day'> & { day?:string; runningAt:number|null; elapsed:number; limit:number; rest:number }
-export type Counter = Base & {name:string; step:number; target:number; goalId:string}
+export type Counter = Base & {name:string; step:number; target:number; goalId:string; purpose?:CountPurpose}
 export type Draft = Base & {counterId:string; total:number; changes:number[]; start:number; day?:string; taskId:string; goalId:string}
-export type Count = Base & {counterId:string; taskId:string; goalId:string; projectId:string; day:string; amount:number; notes:string}
+export type Count = Base & {counterId:string; taskId:string; goalId:string; projectId:string; day:string; amount:number; notes:string; purpose?:CountPurpose}
 export type Habit = Base & {name:string; rule:Rule; unit:string; target:number; archived:boolean}
 export type Checkin = Base & {habitId:string; day:string; amount:number}
 export type Journal = Base & {day:string; done:string; gains:string; pending:string; feelings:string; tomorrow:string; text:string}
@@ -28,4 +29,3 @@ export type Tables = {settings:Setting; tasks:Task; series:Series; templates:Tem
 export type Store = keyof Tables
 export type Snapshot = {[K in Store]: Tables[K][]}
 export const makeId = () => globalThis.crypto?.randomUUID?.() ?? Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2,'0')).join('')
-
