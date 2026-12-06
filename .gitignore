@@ -4,5 +4,6 @@ test-results/
 playwright-report/
 *.backup.json
 *.local
+release/
 
 design-references/*.png
