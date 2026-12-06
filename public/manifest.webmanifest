@@ -3,7 +3,7 @@
   "lang":"zh-CN", "scope":"./", "start_url":"./", "display":"standalone",
   "background_color":"#f3f8fb", "theme_color":"#f3f8fb",
   "icons":[
-    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
-    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+    {"src":"icons/zhixing-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/zhixing-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
   ]
 }
